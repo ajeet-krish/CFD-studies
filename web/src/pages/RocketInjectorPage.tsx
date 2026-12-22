@@ -16,12 +16,12 @@ export const RocketInjectorPage: React.FC = () => {
     <MonographChapter
       chapterLabel="Chapter 10 | Liquid Propulsion & Internal Flow (Metal GPU LBM + FSI)"
       title="3D Liquid Rocket Injector Manifold & Faceplate"
-      lead="Uniform propellant distribution across dozens of injector orifices is critical to combustion stability in liquid rocket engines. Starting from a 4-body SolidCraft CAD assembly (manifold dome, 12-hole impingement baffle, 49-orifice faceplate, and retaining ring), we execute AK-Vortex's native internal-flow D3Q19 Metal GPU LBM solver at 256x248x248 (15.74M cells) to compare baffled vs. unbaffled manifold hydraulics and export 386,742 surface pressure loads for CrucibleFEA structural analysis."
+      lead="Uniform propellant distribution across dozens of injector orifices is critical to combustion stability in liquid rocket engines. Starting from a 4-body SolidCraft CAD assembly (manifold dome, 12-hole impingement baffle, 49-orifice faceplate, and retaining ring), we execute VortexCFD's native internal-flow D3Q19 Metal GPU LBM solver at 256x248x248 (15.74M cells) to compare baffled vs. unbaffled manifold hydraulics and export 386,742 surface pressure loads for CrucibleFEA structural analysis."
     >
       <ReportSection number="10.1" title="Internal Manifold Hydraulics & 49-Port Uniformity">
         <MarginNote label="42.9:1 Scale Ratio">
           Resolving 49 axial orifices (Ø2.8 mm) inside a Ø120 mm plenum requires a 256x248x248 grid (dx = 0.50 mm,
-          ~5.6 cells per orifice diameter) using AK-Vortex's inverted-mask STL voxelizer and Bouzidi sub-grid walls.
+          ~5.6 cells per orifice diameter) using VortexCFD's inverted-mask STL voxelizer and Bouzidi sub-grid walls.
         </MarginNote>
         <p>
           Cold-flow water (<MathFormula tex="\rho = 998\text{ kg/m}^3" />, <MathFormula tex="Re_{\text{in}} = 60{,}000" />)
@@ -79,7 +79,7 @@ export const RocketInjectorPage: React.FC = () => {
 
       <ReportSection number="10.2" title="CrucibleFEA One-Way FSI Handoff">
         <p>
-          To evaluate faceplate bending, dome hoop stress, and M8 bolt preload margin, AK-Vortex exports the wet
+          To evaluate faceplate bending, dome hoop stress, and M8 bolt preload margin, VortexCFD exports the wet
           internal pressure field in the exact SolidCraft CAD coordinate frame (SI meters, Z-up, gauge pressure in
           Pascals) as <code>fsi_surface_loads_baffled.json</code> (386,742 surface samples). The pressurized boundary
           extends radially past the <MathFormula tex="\varnothing 120\text{ mm}" /> plenum to the O-ring centerline at{' '}

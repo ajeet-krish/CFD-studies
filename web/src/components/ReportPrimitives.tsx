@@ -5,8 +5,9 @@ export const MonographChapter: React.FC<{
   chapterLabel: string;
   title: string;
   lead: string;
+  actions?: React.ReactNode;
   children: React.ReactNode;
-}> = ({ chapterLabel, title, lead, children }) => (
+}> = ({ chapterLabel, title, lead, actions, children }) => (
   <article className="space-y-8">
     <header className="border-b border-[var(--rule-strong)] pb-6">
       <div className="font-mono text-xs uppercase tracking-widest text-[var(--accent-blueprint)] mb-2">
@@ -18,6 +19,7 @@ export const MonographChapter: React.FC<{
       <p className="mt-4 font-serif-body text-base sm:text-lg leading-relaxed text-[var(--ink-secondary)] max-w-[74ch]">
         {lead}
       </p>
+      {actions && <div className="mt-6 flex flex-wrap gap-3">{actions}</div>}
     </header>
     <div className="space-y-8">{children}</div>
   </article>
@@ -84,7 +86,7 @@ export const BooktabsTable: React.FC<{
   tableNumber: string;
   caption: string;
   columns: TableColumn[];
-  rows: Record<string, string | number>[];
+  rows: Record<string, string | number | React.ReactNode>[];
 }> = ({ tableNumber, caption, columns, rows }) => (
   <div className="my-6 booktabs-wrap">
     <div className="mb-2 text-xs text-[var(--ink-secondary)]">

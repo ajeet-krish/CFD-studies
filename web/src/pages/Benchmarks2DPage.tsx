@@ -10,11 +10,11 @@ import {
 export const Benchmarks2DPage: React.FC = () => {
   return (
     <MonographChapter
-      chapterLabel="Chapter 10 | Tier 1 Verification"
+      chapterLabel="Chapter 12 | Tier 1 Verification"
       title="2D Incompressible Benchmarks"
       lead="Before scaling to 3D hardware, the D2Q9 MRT + Smagorinsky LES kernel is verified against four classic 2D fluid mechanics benchmarks: Ghia et al. (1982) lid-driven cavity, Mei circular cylinder, Armaly backward-facing step, and ISO 5167 orifice plate."
     >
-      <ReportSection number="6.1" title="Lid-Driven Cavity (Re = 100 & Re = 400 vs. Ghia et al. 1982)">
+      <ReportSection number="12.1" title="Lid-Driven Cavity (Re = 100 & Re = 400 vs. Ghia et al. 1982)">
         <MarginNote label="Benchmark">
           128x128 grid, u_lid = 0.10, 6,000 to 8,000 steps. Matches Ghia (1982) centerline u(y) across the full column.
         </MarginNote>
@@ -28,11 +28,11 @@ export const Benchmarks2DPage: React.FC = () => {
       <StaticFigure
         src="./assets/images/benchmarks/2d_cavity_ghia.png"
         alt="2D Cavity Re=100 and Re=400 vs Ghia 1982"
-        figureNumber="Figure 6.1"
+        figureNumber="Figure 12.1"
         caption="2D Lid-Driven Cavity at Re=100 and Re=400: normalized velocity magnitude (turbo) with streamlines and centerline u(y) comparison against Ghia et al. (1982)."
       />
 
-      <ReportSection number="6.2" title="Circular Cylinder (Re = 100) & Von Karman Vortex Street">
+      <ReportSection number="12.2" title="Circular Cylinder (Re = 100) & Von Karman Vortex Street">
         <p>
           At Re = 100 on a 256x128 channel, flow past a circular cylinder transitions into periodic vortex shedding.
           Momentum-exchange integration recovers a drag coefficient of <code>Cd = 1.6733</code> with clean alternating
@@ -43,11 +43,11 @@ export const Benchmarks2DPage: React.FC = () => {
       <StaticFigure
         src="./assets/images/benchmarks/2d_cylinder_re100.png"
         alt="2D Cylinder Re=100 velocity and vorticity"
-        figureNumber="Figure 6.2"
+        figureNumber="Figure 12.2"
         caption="2D Circular Cylinder (Re=100, 256x128): velocity magnitude with streamlines (turbo) and wake vorticity (RdBu_r)."
       />
 
-      <ReportSection number="6.3" title="Backward-Facing Step (Armaly) & Orifice Plate (ISO 5167)">
+      <ReportSection number="12.3" title="Backward-Facing Step (Armaly) & Orifice Plate (ISO 5167)">
         <p>
           Internal separated flows test adverse pressure gradients and sudden contractions. Both the backward-facing
           step recirculation bubble and the sharp-edged orifice plate jet contraction (peak speed 2.77x inlet) match
@@ -58,19 +58,19 @@ export const Benchmarks2DPage: React.FC = () => {
       <StaticFigure
         src="./assets/images/benchmarks/2d_step_armaly.png"
         alt="2D Backward-Facing Step Re=100"
-        figureNumber="Figure 6.3"
+        figureNumber="Figure 12.3"
         caption="2D Backward-Facing Step (Re=100): separated shear layer, primary recirculation vortex, and centerline pressure recovery."
       />
 
       <StaticFigure
         src="./assets/images/benchmarks/2d_orifice_1p1h.png"
         alt="2D Orifice Plate 1p1h Re=100"
-        figureNumber="Figure 6.4"
+        figureNumber="Figure 12.4"
         caption="2D Orifice Plate 1p1h (Re=100): high-velocity vena contracta jet (turbo) and sharp irreversible pressure drop across the plate."
       />
 
       <BooktabsTable
-        tableNumber="Table 6.1"
+        tableNumber="Table 12.1"
         caption="Tier 1 2D benchmark summary from fresh Rust CPU-LBM runs (rayon D2Q9 MRT; built-in 2D parametric geometry, cases/bench_2d_*.json)."
         columns={[
           { key: 'case', header: 'Benchmark Case' },

@@ -110,7 +110,7 @@ export const GtWingFsiPage: React.FC = () => {
     <MonographChapter
       chapterLabel="Chapter 11 | Coupled Multiphysics (One-Way FSI)"
       title="GT Swan-Neck Rear Wing: 4-Variant Aero-Structural Trade Study"
-      lead="How do planform taper, pylon stance, angle of attack, and a trailing-edge Gurney flap trade downforce against drag and structural bending at 200 km/h? This study couples AK-Vortex 3D LBM-LES directly to Crucible-FEA Tet10 across four controlled GT rear-wing geometries."
+      lead="How do planform taper, pylon stance, angle of attack, and a trailing-edge Gurney flap trade downforce against drag and structural bending at 200 km/h? This study couples VortexCFD 3D LBM-LES directly to Crucible-FEA Tet10 across four controlled GT rear-wing geometries."
     >
       <ReportSection number="11.1" title="Spoilers vs. Inverted Rear Wings & Why Swan-Neck Mounts Matter">
         <MarginNote label="Aero vs. Mass">
@@ -308,7 +308,7 @@ export const GtWingFsiPage: React.FC = () => {
           Peak wingtip deflection stays under 0.62 mm (&lt; 0.1% of 700 mm half-span) and twist stays under 0.11 deg (&lt; 0.5 deg), validating one-way coupling.
         </MarginNote>
         <p>
-          Surface pressure coefficients from AK-Vortex were scaled to 200 km/h track loads (p = Cp * q_inf) and
+          Surface pressure coefficients from VortexCFD were scaled to 200 km/h track loads (p = Cp * q_inf) and
           conservatively mapped onto Crucible-FEA exterior Tet10 faces via normal-aligned inverse-distance weighting.
           Raw downforce conservation error stays between 1.53% (V4) and 2.31% (V2), while raw drag discrepancy
           (8.74%--12.78%) reflects Cartesian LBM stair-stepped voxel normals relative to smooth curved Tet10 faces.

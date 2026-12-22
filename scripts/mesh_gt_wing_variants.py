@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate half-span (Y >= 0) CFD STLs for AK-Vortex and conformal 2-material
+Generate half-span (Y >= 0) CFD STLs for VortexCFD and conformal 2-material
 Tet10 .msh files for Crucible-FEA across all 4 GT swan-neck rear wing variants.
 """
 
@@ -12,8 +12,8 @@ import tempfile
 from pathlib import Path
 
 CAD_ROOT = Path("/Users/ajeet/Projects/CAD/motorsport-rear-wing/variants")
-AK_VORTEX_CAD = Path("/Users/ajeet/Projects/aerodynamics/AK-Vortex/cad")
-AK_VORTEX_OUT = Path("/Users/ajeet/Projects/aerodynamics/AK-Vortex/output")
+CFD_CAD = Path("/Users/ajeet/Projects/aerodynamics/VortexCFD/cad")
+CFD_OUT = Path("/Users/ajeet/Projects/aerodynamics/VortexCFD/output")
 CRUCIBLE_CAD = Path("/Users/ajeet/Projects/Crucible-FEA/cad")
 GMSH_BIN = "/opt/homebrew/bin/gmsh"
 
@@ -163,8 +163,8 @@ def main() -> None:
     parser.add_argument("--skip-cfd", action="store_true")
     args = parser.parse_args()
 
-    AK_VORTEX_CAD.mkdir(parents=True, exist_ok=True)
-    AK_VORTEX_OUT.mkdir(parents=True, exist_ok=True)
+    CFD_CAD.mkdir(parents=True, exist_ok=True)
+    CFD_OUT.mkdir(parents=True, exist_ok=True)
     CRUCIBLE_CAD.mkdir(parents=True, exist_ok=True)
 
     metrics = {}
@@ -186,7 +186,7 @@ def main() -> None:
         }
 
         if not args.skip_cfd:
-            out_stl = AK_VORTEX_CAD / f"gt_wing_{v}_half.stl"
+            out_stl = CFD_CAD / f"gt_wing_{v}_half.stl"
             print(f"[CFD STL] {v} -> {out_stl}")
             write_cfd_stl(v, cfd_step, out_stl)
             entry["cfd_stl"] = str(out_stl)
@@ -203,7 +203,7 @@ def main() -> None:
 
         metrics[v] = entry
 
-    metrics_path = AK_VORTEX_OUT / "gt_wing_geometry_metrics.json"
+    metrics_path = CFD_OUT / "gt_wing_geometry_metrics.json"
     metrics_path.write_text(json.dumps(metrics, indent=2) + "\n")
     print(f"Wrote geometry metrics to {metrics_path}")
 

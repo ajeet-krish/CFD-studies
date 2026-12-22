@@ -55,7 +55,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
             transition={{ duration: 0.16, ease: 'easeOut' }}
             role="dialog"
             aria-modal="true"
-            aria-label="Search chapters"
+            aria-label="Search pages"
             className="relative z-10 w-full max-w-lg rounded-[2px] border border-[var(--rule-hairline)] bg-[var(--bg-plate)]"
           >
             <div className="flex items-center gap-2 border-b border-[var(--rule-hairline)] px-3 py-2.5">
@@ -65,7 +65,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search chapters, Mach, Reynolds, STL studies..."
+                placeholder="Search the solver, case studies, or validation..."
                 className="w-full bg-transparent text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
               />
               <button
@@ -80,7 +80,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
             <ul className="max-h-80 overflow-y-auto divide-y divide-[var(--rule-hairline)]">
               {filtered.length === 0 ? (
                 <li className="px-4 py-6 text-center font-mono text-xs text-[var(--ink-muted)]">
-                  No matching chapters found.
+                  No matching pages found.
                 </li>
               ) : (
                 filtered.map((item) => (
@@ -95,9 +95,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-sans-ui text-sm font-medium text-[var(--ink-primary)]">
-                          <span className="font-mono text-xs text-[var(--ink-muted)] mr-2">
-                            {item.chapter}
-                          </span>
+                          {item.chapter && (
+                            <span className="font-mono text-xs text-[var(--ink-muted)] mr-2">
+                              {item.chapter}
+                            </span>
+                          )}
                           {item.label}
                         </span>
                         <span className="font-mono text-[10px] text-[var(--ink-muted)]">

@@ -1,196 +1,251 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
-import { StaticFigure } from '../components/ReportPrimitives';
+import { ArrowRight, ArrowUpRight, Github } from 'lucide-react';
+import { CASE_STUDIES, FEATURED_CASES } from '../lib/caseStudies';
 
-const HARDWARE_CASES = [
+const PROOF_POINTS = [
   {
-    chapter: '01',
-    path: '/reentry-capsule',
-    tag: 'Space / Compressible FVM + FSI',
-    title: 'Supersonic Blunt Re-entry Capsule (Ma=3.0)',
-    img: './assets/images/cases3d/reentry_capsule_triptych3d.png',
-    desc: 'Spherical-segment heatshield + 4 RCS pods at AoA = 0 vs. 15 deg (144x68x68 HLLC/MUSCL) with Billig bow-shock comparison and CrucibleFEA FSI handoff.',
-    metrics: 'Cd = 1.1805 | Cl = -0.1030 | Peak +120.8 kPa FSI',
+    value: 'Pure Rust',
+    label: 'Solver and CLI',
+    detail: 'One language from geometry checks to reports',
   },
   {
-    chapter: '02',
-    path: '/dsi-sduct',
-    tag: 'Aerospace / Propulsion',
-    title: 'Supersonic DSI & S-Duct Fighter Intake (Ma=1.6)',
-    img: './assets/images/cases3d/dsi_sduct_triptych3d.png',
-    desc: '3D Diverterless Supersonic Inlet bump + curved S-duct diffuser comparing smooth baseline vs. 4 internal vortex generators on 160x72x72.',
-    metrics: 'AIP Ma = 1.235 | -2.4% pressure spread w/ VGs',
+    value: '4',
+    label: 'Solver paths',
+    detail: 'GPU LBM, 2D RANS, steady/CHT and compressible FVM',
   },
   {
-    chapter: '03',
-    path: '/venturi-diffuser',
-    tag: 'Automotive / Motorsport',
-    title: 'Formula Underbody Venturi & Straked Diffuser',
-    img: './assets/images/cases3d/venturi_diffuser_triptych3d.png',
-    desc: 'OpenCASCADE 2022+ F1 central plank, dual Venturi tunnels, forward floor-edge strakes, and 15 deg straked diffuser vs. flat floor on 224x88x88.',
-    metrics: 'Cl = +0.8077 -> -1.1937 | -Cl/Cd = 1.075',
+    value: String(CASE_STUDIES.length),
+    label: 'Hardware studies',
+    detail: 'Space, motorsport, propulsion and robotics',
   },
   {
-    chapter: '04',
-    path: '/tesla-valve',
-    tag: 'Mechanical / Fluidics',
-    title: '3D Multi-Stage Tesla Valve Fluidic Diode',
-    img: './assets/images/cases3d/tesla_valve_triptych3d.png',
-    desc: '4-stage OpenCASCADE alternating teardrop fluidic diode simulated in forward vs. reverse flow on a 224x88x64 internal duct grid.',
-    metrics: 'Di = 1.0021 | dP_rev = 0.06147 vs dP_fwd = 0.06134',
-  },
-  {
-    chapter: '05',
-    path: '/uav-wing',
-    tag: 'Aerospace / UAV',
-    title: '3D Swept UAV Wing with Winglet',
-    img: './assets/images/cases3d/uav_wing_winglet_triptych3d.png',
-    desc: 'Swept, tapered NACA 2412 wing at 6 deg angle of attack with a blended upturned winglet on a 224x88x96 grid (1.89M cells).',
-    metrics: 'Cd = 0.7144 | Cl = +2.4393 | 12,032 ms',
-  },
-  {
-    chapter: '06',
-    path: '/rear-wing-drs',
-    tag: 'Automotive / Motorsport',
-    title: 'Motorsport Rear Wing & DRS Flap',
-    img: './assets/images/cases3d/rear_wing_drs_triptych3d.png',
-    desc: 'Dual-element inverted cambered rear wing with endplates comparing DRS Closed (28 deg flap) vs. DRS Open (4 deg flap) on 224x88x88.',
-    metrics: 'Cl = -2.1692 -> -1.4004 | -35.4% downforce',
-  },
-  {
-    chapter: '07',
-    path: '/ducted-fan',
-    tag: 'Turbomachinery / Propulsors',
-    title: '3D Ducted Fan Shroud & Stators',
-    img: './assets/images/cases3d/ducted_fan_shroud_triptych3d.png',
-    desc: 'OpenCASCADE bellmouth inlet shroud, central nosecone hub, and four radial stator struts on a 224x88x88 grid (1.73M cells).',
-    metrics: 'Cd = 0.2813 | Cl = 0.0005 | 11,145 ms',
-  },
-  {
-    chapter: '08',
-    path: '/finned-actuator',
-    tag: 'Robotics / Cooling',
-    title: '3D Finned Robotics Actuator Housing',
-    img: './assets/images/cases3d/finned_actuator_triptych3d.png',
-    desc: 'Cylindrical robot joint actuator shell with six radial aluminum cooling fins in crossflow (Re = 800, 224x88x88 grid).',
-    metrics: 'Cd = 1.8313 | 13,058 faces | 10,483 ms',
-  },
-  {
-    chapter: '09',
-    path: '/grid-fin',
-    tag: 'High-Mach / Compressible FVM',
-    title: 'Supersonic Titanium Grid Fin (Ma=2.5)',
-    img: './assets/images/cases3d/titanium_grid_fin_triptych3d.png',
-    desc: 'Shared CrucibleFEA titanium lattice fin CAD at Mach 2.5 solved with 3D HLLC + MUSCL + SSP-RK2 compressible Euler (160x80x80).',
-    metrics: 'Cd = 1.4564 | Cl = +0.0844 | 8,540 ms',
-  },
-  {
-    chapter: '10',
-    path: '/rocket-injector',
-    tag: 'Propulsion / Internal LBM + FSI',
-    title: '3D Liquid Rocket Injector Manifold & Faceplate',
-    img: './assets/images/cases3d/injector_baffled_vs_unbaffled.png',
-    desc: '4-body SolidCraft injector assembly with 12-hole baffle and 49 Ø2.8 mm orifices on a 256x248x248 Metal GPU grid (15.74M cells) + CrucibleFEA FSI loads.',
-    metrics: 'dP = 7.42 bar | 2.97% RMS maldist | 386,742 FSI pts',
-  },
-  {
-    chapter: '11',
-    path: '/gt-wing-fsi',
-    tag: 'Motorsport / Coupled One-Way FSI',
-    title: 'GT Swan-Neck Rear Wing (4-Variant FSI)',
-    img: './assets/gt_wing_fsi/gt_wing_split_hero_v4.png',
-    desc: '4-variant GT rear wing trade study (taper, pylon stance, AoA + 12 mm Gurney) coupling 8.92M-cell Metal LBM-LES to Crucible-FEA Tet10 at 200 km/h.',
-    metrics: 'Downforce 340.4 N | L/D 3.20 (V3) | Tip <= 0.62 mm',
+    value: '3',
+    label: 'Validation tracks',
+    detail: '2D, 3D and compressible benchmark suites',
   },
 ];
 
-const BENCHMARK_CHAPTERS = [
+const SITE_GUIDE = [
   {
-    chapter: '12',
-    path: '/benchmarks-2d',
-    title: '2D Incompressible Benchmarks',
-    desc: 'Ghia cavity Re=100/400 centerline overlays, Von Karman cylinder wake, Armaly step, and ISO 5167 orifice plate.',
+    label: 'Product',
+    title: 'Read the solver breakdown',
+    description:
+      'What VortexCFD is, how a study runs end to end, solver engines, numerical safeguards and scope limits.',
+    path: '/solver',
+    action: 'Explore the solver',
   },
   {
-    chapter: '13',
-    path: '/benchmarks-3d',
-    title: '3D Incompressible Benchmarks',
-    desc: '3D cubic cavity, STL sphere drag, and 25 deg slant Ahmed body with interactive 3D mesh & streamline viewers.',
+    label: 'Applications',
+    title: 'Browse the hardware studies',
+    description:
+      'Eleven 3D case studies spanning re-entry, intakes, motorsport aero, propulsion and robotics cooling.',
+    path: '/case-studies',
+    action: 'Open case studies',
   },
   {
-    chapter: '14',
-    path: '/benchmarks-compressible',
-    title: '3D Compressible & V&V Scorecard',
-    desc: 'Sod shock tube exact Riemann verification, Ma=2.0 bow shock, and the Master Accuracy Scorecard.',
+    label: 'Evidence',
+    title: 'Check the validation record',
+    description:
+      'Published-reference benchmarks, CPU/GPU parity checks and the consolidated V&V scorecard.',
+    path: '/validation',
+    action: 'Review validation',
   },
 ];
 
 export const HomePage: React.FC = () => {
   return (
-    <div className="space-y-12">
-      <header className="border-b border-[var(--rule-strong)] pb-7">
-        <div className="font-mono text-xs uppercase tracking-widest text-[var(--accent-blueprint)] mb-3">
-          Technical Monograph | Pure-Rust GPU 2D/3D CFD Solver
+    <div className="space-y-14">
+      <section className="border-b border-[var(--rule-strong)] pb-8">
+        <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
+          <div>
+            <div className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] uppercase tracking-widest text-[var(--ink-muted)]">
+              <span className="text-[var(--accent-blueprint)]">VortexCFD Studies</span>
+              <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[var(--rule-hairline)]" />
+              <span>CFD case studies and validation</span>
+              <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[var(--rule-hairline)]" />
+              <span>Pinned v0.1.0</span>
+            </div>
+
+            <h1 className="max-w-[20ch] font-serif-body text-4xl sm:text-5xl font-semibold leading-[1.05] tracking-tight text-[var(--ink-primary)] text-balance">
+              VortexCFD: from 3D CAD to verified flow physics
+            </h1>
+
+            <p className="mt-5 max-w-[62ch] font-serif-body text-base sm:text-lg leading-relaxed text-[var(--ink-secondary)]">
+              Before an aerospace, motorsport or robotics team commits a part to a tunnel test or a build,
+              it needs to know how air will move around it, where pressure will load it and whether the
+              solver can be trusted. VortexCFD is a pure-Rust CFD solver that carries a study from geometry
+              and meshing through approved GPU or CPU compute, verification and surface export into
+              CrucibleFEA structural analysis.
+            </p>
+
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                to="/solver"
+                className="inline-flex items-center gap-2 rounded-[2px] border border-[var(--ink-primary)] bg-[var(--ink-primary)] px-4 py-2.5 font-sans-ui text-sm font-medium text-[var(--bg-canvas)] transition hover:border-[var(--accent-blueprint)] hover:bg-[var(--accent-blueprint)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-blueprint)]"
+              >
+                Explore the solver
+                <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+              </Link>
+              <a
+                href="https://github.com/ajeet-krish/vortex-cfd"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-[2px] border border-[var(--rule-hairline)] bg-[var(--bg-plate)] px-4 py-2.5 font-sans-ui text-sm font-medium text-[var(--ink-primary)] transition hover:border-[var(--accent-blueprint)] hover:text-[var(--accent-blueprint)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-blueprint)]"
+              >
+                <Github className="h-4 w-4" strokeWidth={1.5} />
+                Solver repository
+              </a>
+            </div>
+
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] text-[var(--ink-muted)]">
+              <Link to="/case-studies" className="inline-flex items-center gap-1 hover:text-[var(--accent-blueprint)]">
+                Browse {CASE_STUDIES.length} case studies
+                <ArrowRight className="h-3 w-3" strokeWidth={1.5} />
+              </Link>
+              <Link to="/validation" className="inline-flex items-center gap-1 hover:text-[var(--accent-blueprint)]">
+                See validation results
+                <ArrowRight className="h-3 w-3" strokeWidth={1.5} />
+              </Link>
+              <span>vortex-cfd v0.1.0 | commit 294913d</span>
+            </div>
+          </div>
+
+          <figure className="rounded-[2px] border border-[var(--rule-hairline)] bg-[var(--bg-plate)] p-3">
+            <div className="overflow-hidden rounded-[2px] border border-[var(--rule-hairline)] bg-[#0f172a]">
+              <img
+                src="./assets/gt_wing_fsi/gt_wing_split_hero_v4.png"
+                alt="GT swan-neck rear wing coupled CFD and structural analysis"
+                className="block w-full aspect-[16/9] object-cover"
+              />
+            </div>
+            <figcaption className="mt-2.5 flex flex-wrap items-baseline justify-between gap-2 border-t border-[var(--rule-hairline)] pt-2.5">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--accent-blueprint)]">
+                CH. 11 | Coupled one-way FSI
+              </span>
+              <span className="font-mono text-[10px] text-[var(--ink-muted)]">
+                340.4 N | tip 0.62 mm
+              </span>
+            </figcaption>
+          </figure>
         </div>
-        <h1 className="font-serif-body text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--ink-primary)] leading-tight max-w-3xl text-balance">
-          AK-Vortex 3.0: GPU-Accelerated 3D Lattice Boltzmann &amp; Compressible Euler Solvers
-        </h1>
-        <div className="prose-monograph mt-5 max-w-[74ch] space-y-4">
-          <p>
-            Before aerospace, motorsport, or robotics teams commit hardware to flight or wind-tunnel testing, they
-            simulate airflow and shock waves directly from 3D CAD geometry. AK-Vortex 3.0 implements the entire CFD
-            pipeline from scratch in pure Rust: watertight STL ray-cast voxelization, <code>wgpu</code> Metal GPU
-            compute kernels for D3Q19 Regularized LBM with Smagorinsky LES, a 3D Finite-Volume HLLC/MUSCL compressible
-            Euler solver, and interactive ParaView-style 3D mesh, slice, and streamline visualization.
-          </p>
-        </div>
-      </header>
+      </section>
+
+      <section
+        aria-label="VortexCFD at a glance"
+        className="grid grid-cols-2 gap-px border border-[var(--rule-hairline)] bg-[var(--rule-hairline)] md:grid-cols-4"
+      >
+        {PROOF_POINTS.map((item) => (
+          <div key={item.label} className="bg-[var(--bg-plate)] p-4">
+            <div className="font-mono text-[10px] uppercase tracking-widest text-[var(--ink-muted)]">
+              {item.label}
+            </div>
+            <div className="mt-1.5 font-serif-body text-2xl sm:text-3xl font-semibold leading-tight text-[var(--ink-primary)]">
+              {item.value}
+            </div>
+            <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">{item.detail}</p>
+          </div>
+        ))}
+      </section>
 
       <section>
-        <div className="mb-5">
-          <h2 className="font-serif-body text-2xl font-semibold text-[var(--ink-primary)]">
-            3D Hardware Case Studies
-          </h2>
-          <p className="mt-1 text-sm text-[var(--ink-secondary)]">
-            Each chapter starts from a watertight 3D STL model, executes on Apple Silicon Metal GPU or parallel FVM,
-            and includes a full solid-mesh Three.js viewport with mid-plane slices and 3D streamlines.
+        <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <div className="font-mono text-[10px] uppercase tracking-widest text-[var(--accent-blueprint)]">
+              Site guide
+            </div>
+            <h2 className="mt-1 font-serif-body text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--ink-primary)]">
+              Three ways into the work
+            </h2>
+          </div>
+          <p className="max-w-[52ch] text-sm leading-relaxed text-[var(--ink-secondary)]">
+            Start with the product explanation, jump to an application, or audit the evidence first.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {HARDWARE_CASES.map((item) => (
+        <div className="grid gap-4 md:grid-cols-3">
+          {SITE_GUIDE.map((item) => (
             <Link
               key={item.path}
               to={item.path}
-              className="group rounded-[2px] border border-[var(--rule-hairline)] bg-[var(--bg-plate)] overflow-hidden flex flex-col transition hover:border-[var(--accent-blueprint)]"
+              className="group flex flex-col rounded-[2px] border border-[var(--rule-hairline)] bg-[var(--bg-plate)] p-4 transition hover:border-[var(--accent-blueprint)]"
             >
-              <div className="border-b border-[var(--rule-hairline)] bg-white">
-                <img
-                  src={item.img}
-                  alt={item.title}
-                  loading="lazy"
-                  className="w-full aspect-[16/5] object-contain p-1.5 block"
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--accent-blueprint)]">
+                  {item.label}
+                </span>
+                <ArrowRight
+                  className="h-3.5 w-3.5 text-[var(--ink-muted)] transition group-hover:text-[var(--accent-blueprint)]"
+                  strokeWidth={1.5}
                 />
               </div>
-              <div className="p-4 flex-1 flex flex-col">
-                <div className="flex items-center justify-between gap-2 mb-1.5">
+              <h3 className="mt-2 font-serif-body text-lg font-semibold text-[var(--ink-primary)] group-hover:text-[var(--accent-blueprint)]">
+                {item.title}
+              </h3>
+              <p className="mt-1.5 flex-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                {item.description}
+              </p>
+              <span className="mt-4 font-mono text-[11px] text-[var(--accent-blueprint)]">{item.action}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <div className="font-mono text-[10px] uppercase tracking-widest text-[var(--accent-blueprint)]">
+              Selected hardware studies
+            </div>
+            <h2 className="mt-1 font-serif-body text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--ink-primary)]">
+              Three studies, three kinds of flow
+            </h2>
+            <p className="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
+              Compressible FVM, internal-flow LBM and coupled aero-structural analysis across real CAD.
+            </p>
+          </div>
+          <Link
+            to="/case-studies"
+            className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--accent-blueprint)] hover:underline"
+          >
+            All {CASE_STUDIES.length} case studies
+            <ArrowRight className="h-3 w-3" strokeWidth={1.5} />
+          </Link>
+        </div>
+
+        <div className="grid gap-5 md:grid-cols-3">
+          {FEATURED_CASES.map((study) => (
+            <Link
+              key={study.path}
+              to={study.path}
+              className="group flex flex-col overflow-hidden rounded-[2px] border border-[var(--rule-hairline)] bg-[var(--bg-plate)] transition hover:border-[var(--accent-blueprint)]"
+            >
+              <div className="flex h-48 items-center justify-center border-b border-[var(--rule-hairline)] bg-[var(--bg-plate)] p-2">
+                <img
+                  src={study.image}
+                  alt={study.imageAlt}
+                  loading="lazy"
+                  className="max-h-full w-full object-contain"
+                />
+              </div>
+              <div className="flex flex-1 flex-col p-4">
+                <div className="mb-1.5 flex items-center justify-between gap-2">
                   <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--accent-blueprint)]">
-                    CH. {item.chapter} | {item.tag}
+                    CH. {study.chapter} | {study.tag}
                   </span>
                   <ArrowRight
-                    className="h-3.5 w-3.5 text-[var(--ink-muted)] group-hover:text-[var(--accent-blueprint)] transition"
+                    className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)] transition group-hover:text-[var(--accent-blueprint)]"
                     strokeWidth={1.5}
                   />
                 </div>
-                <h3 className="font-serif-body text-lg font-semibold text-[var(--ink-primary)] group-hover:text-[var(--accent-blueprint)] transition">
-                  {item.title}
+                <h3 className="font-serif-body text-lg font-semibold leading-snug text-[var(--ink-primary)] group-hover:text-[var(--accent-blueprint)]">
+                  {study.title}
                 </h3>
-                <p className="mt-1.5 text-xs text-[var(--ink-secondary)] leading-relaxed flex-1">
-                  {item.desc}
+                <p className="mt-1.5 flex-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                  {study.summary}
                 </p>
-                <div className="mt-3 pt-2.5 border-t border-[var(--rule-hairline)] font-mono text-[11px] text-[var(--ink-primary)] tabular-nums">
-                  {item.metrics}
+                <div className="mt-3 border-t border-[var(--rule-hairline)] pt-2.5 font-mono text-[11px] tabular-nums text-[var(--ink-primary)]">
+                  {study.metrics}
                 </div>
               </div>
             </Link>
@@ -198,36 +253,80 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      <section>
-        <h2 className="font-serif-body text-2xl font-semibold text-[var(--ink-primary)] mb-2">
-          Verification &amp; Benchmark Chapters
-        </h2>
-        <p className="text-sm text-[var(--ink-secondary)] mb-4">
-          Inspect every 2D, 3D incompressible, and 3D compressible benchmark with analytical overlays.
-        </p>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-          {BENCHMARK_CHAPTERS.map((b) => (
+      <section className="border-y-2 border-[var(--rule-strong)] py-8">
+        <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+          <div>
+            <div className="font-mono text-[10px] uppercase tracking-widest text-[var(--accent-blueprint)]">
+              Validation first
+            </div>
+            <h2 className="mt-1 font-serif-body text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--ink-primary)]">
+              Accuracy is part of the case for the solver
+            </h2>
+            <p className="mt-3 max-w-[52ch] font-serif-body text-sm sm:text-base leading-relaxed text-[var(--ink-secondary)]">
+              Before the hardware studies, the solver is checked against published and analytical flows:
+              Ghia cavity profiles, cylinder drag, separated steps, orifice contraction, sphere drag,
+              the Ahmed body, the Sod shock tube and a Mach 2.0 bow shock.
+            </p>
             <Link
-              key={b.path}
-              to={b.path}
-              className="group rounded-[2px] border border-[var(--rule-hairline)] bg-[var(--bg-plate)] p-4 transition hover:border-[var(--accent-blueprint)]"
+              to="/validation"
+              className="mt-4 inline-flex items-center gap-2 rounded-[2px] border border-[var(--ink-primary)] bg-[var(--ink-primary)] px-3.5 py-2 font-sans-ui text-xs font-medium text-[var(--bg-canvas)] transition hover:border-[var(--accent-blueprint)] hover:bg-[var(--accent-blueprint)]"
             >
-              <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--accent-blueprint)]">
-                CH. {b.chapter}
-              </div>
-              <div className="mt-1 font-serif-body text-base font-semibold text-[var(--ink-primary)] group-hover:text-[var(--accent-blueprint)]">
-                {b.title}
-              </div>
-              <p className="mt-1.5 text-xs text-[var(--ink-secondary)] leading-relaxed">{b.desc}</p>
+              Open validation hub
+              <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
-          ))}
+          </div>
+
+          <figure className="rounded-[2px] border border-[var(--rule-hairline)] bg-[var(--bg-plate)] p-3">
+            <img
+              src="./assets/images/vv_master_scorecard.png"
+              alt="VortexCFD Master V&V Accuracy Scorecard across 2D and 3D benchmarks"
+              loading="lazy"
+              className="block h-auto w-full rounded-[2px]"
+            />
+            <figcaption className="mt-3 border-t border-[var(--rule-hairline)] pt-2.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+              <span className="mr-2 font-mono font-semibold text-[var(--ink-primary)]">FIG 0.1</span>
+              Master V&V Accuracy Scorecard across Tier 1 (2D) and Tier 2 (3D) benchmarks.
+            </figcaption>
+          </figure>
         </div>
-        <StaticFigure
-          src="./assets/images/vv_master_scorecard.png"
-          alt="AK-Vortex 3.0 Master V&V Accuracy Scorecard"
-          figureNumber="FIG 0.1"
-          caption="Master V&V Accuracy Scorecard across Tier 1 (2D) and Tier 2 (3D Metal GPU) benchmarks."
-        />
+      </section>
+
+      <section className="rounded-[2px] bg-[var(--ink-primary)] px-5 py-7 text-[var(--bg-canvas)] sm:px-8 sm:py-9">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-[62ch]">
+            <div className="font-mono text-[10px] uppercase tracking-widest text-[var(--accent-blueprint)]">
+              Lean product repository
+            </div>
+            <h2 className="mt-2 font-serif-body text-2xl sm:text-3xl font-semibold leading-tight">
+              The solver stays separate. The evidence lives here.
+            </h2>
+            <p className="mt-3 font-serif-body text-sm sm:text-base leading-relaxed opacity-85">
+              VortexCFD source, CLI contract, benchmarks and release notes live in ajeet-krish/vortex-cfd.
+              This site holds the applications, figures and validation record pinned to v0.1.0
+              (commit 294913d), with CrucibleFEA surface exchange for structural follow-on work.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href="https://github.com/ajeet-krish/vortex-cfd"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-[2px] bg-[var(--bg-canvas)] px-4 py-2.5 font-sans-ui text-sm font-medium text-[var(--ink-primary)] transition hover:bg-[var(--accent-blueprint)] hover:text-white"
+            >
+              Open solver repo
+              <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+            </a>
+            <a
+              href="https://github.com/ajeet-krish/vortex-cfd#60-second-quickstart-demo"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-[2px] border border-[var(--bg-canvas)]/30 px-4 py-2.5 font-sans-ui text-sm font-medium text-[var(--bg-canvas)] transition hover:border-[var(--bg-canvas)]"
+            >
+              Quickstart
+              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+            </a>
+          </div>
+        </div>
       </section>
     </div>
   );

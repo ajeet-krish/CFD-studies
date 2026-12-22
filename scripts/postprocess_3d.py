@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generate 300-DPI publication figures and compact Three.js web JSON assets
-from AK-Vortex 3D solver outputs.
+from VortexCFD 3D solver outputs.
 """
 
 import json

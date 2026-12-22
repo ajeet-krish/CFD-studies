@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-AK-Vortex Post-Processor
+VortexCFD Post-Processor
 Reads JSON frame output and produces:
   - PNG renders (contour, streamlines, or split)
   - Strouhal number from force history (Welch FFT)
@@ -968,7 +968,7 @@ def save_cp_png(data, output_dir, frame, meta=None, dpi=300):
 # Main
 # ---------------------------------------------------------------------------
 def main():
-    parser = argparse.ArgumentParser(description='AK-Vortex Post-Processor')
+    parser = argparse.ArgumentParser(description='VortexCFD Post-Processor')
     parser.add_argument('input_dir', help='Output directory (e.g. output/re100)')
     parser.add_argument('--split', action='store_true',
                         help='Render contour and streamlines as separate PNGs')

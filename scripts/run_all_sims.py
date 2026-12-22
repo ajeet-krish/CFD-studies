@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Run all AK-Vortex simulations.
+Run all VortexCFD simulations.
 
 Usage:
     python3 scripts/run_all_sims.py [--dry-run] [--case CASE]
@@ -144,7 +144,7 @@ def postprocess_sim(sim, dry_run=False):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Run all AK-Vortex simulations')
+    parser = argparse.ArgumentParser(description='Run all VortexCFD simulations')
     parser.add_argument('--dry-run', action='store_true', help='Print commands without running')
     parser.add_argument('--case', type=str, help='Run only cases matching this substring')
     parser.add_argument('--skip-postprocess', action='store_true', help='Skip post-processing')

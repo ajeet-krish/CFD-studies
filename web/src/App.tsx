@@ -3,6 +3,13 @@ import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/AppShell';
 
 const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
+const SolverPage = lazy(() => import('./pages/SolverPage').then((m) => ({ default: m.SolverPage })));
+const CaseStudiesPage = lazy(() =>
+  import('./pages/CaseStudiesPage').then((m) => ({ default: m.CaseStudiesPage }))
+);
+const ValidationPage = lazy(() =>
+  import('./pages/ValidationPage').then((m) => ({ default: m.ValidationPage }))
+);
 const ReentryCapsulePage = lazy(() =>
   import('./pages/ReentryCapsulePage').then((m) => ({ default: m.ReentryCapsulePage }))
 );
@@ -57,6 +64,9 @@ export const App: React.FC = () => {
         <Suspense fallback={<RouteFallback />}>
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/solver" element={<SolverPage />} />
+            <Route path="/case-studies" element={<CaseStudiesPage />} />
+            <Route path="/validation" element={<ValidationPage />} />
             <Route path="/reentry-capsule" element={<ReentryCapsulePage />} />
             <Route path="/dsi-sduct" element={<DsiSDuctPage />} />
             <Route path="/venturi-diffuser" element={<VenturiDiffuserPage />} />

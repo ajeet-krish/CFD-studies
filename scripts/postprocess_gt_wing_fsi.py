@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Post-process AK-Vortex 3D LBM-LES + Crucible-FEA one-way FSI results across all
+Post-process VortexCFD 3D LBM-LES + Crucible-FEA one-way FSI results across all
 four GT swan-neck rear wing variants (V1-V4) into 300-DPI LinkedIn/portfolio
 charts, slice plots, matched-camera split-view hero renders, and a 3D turntable GIF.
 """
@@ -19,9 +19,9 @@ from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
 import numpy as np
 from PIL import Image
 
-AK_ROOT = Path("/Users/ajeet/Projects/aerodynamics/AK-Vortex")
+REPO_ROOT = Path("/Users/ajeet/Projects/aerodynamics/VortexCFD")
 CR_ROOT = Path("/Users/ajeet/Projects/Crucible-FEA")
-OUT_IMG = AK_ROOT / "docs/assets/gt_wing_fsi"
+OUT_IMG = REPO_ROOT / "docs/assets/gt_wing_fsi"
 
 VARIANTS = [
     ("v1_swept_baseline", "V1: Swept Baseline", 0.340),
@@ -84,7 +84,7 @@ def read_vtu_data(vtu_path: Path):
 
 
 def collect_metrics():
-    geom = json.loads((AK_ROOT / "output/gt_wing_geometry_metrics.json").read_text())
+    geom = json.loads((REPO_ROOT / "output/gt_wing_geometry_metrics.json").read_text())
     rows = []
     for vkey, label, pylon_y in VARIANTS:
         audit = json.loads((CR_ROOT / f"output/gt_wing_{vkey}_fsi_audit.json").read_text())
@@ -224,7 +224,7 @@ def plot_master_comparison(rows, coarse_v1):
     ax.legend(fontsize=7.5, loc="upper right")
 
     fig.suptitle(
-        "GT Swan-Neck Rear Wing One-Way FSI Trade Study (AK-Vortex 3D LBM-LES + Crucible-FEA Tet10, 200 km/h)",
+        "GT Swan-Neck Rear Wing One-Way FSI Trade Study (VortexCFD 3D LBM-LES + Crucible-FEA Tet10, 200 km/h)",
         fontsize=12.5, fontweight="bold", y=0.98
     )
     plt.tight_layout(rect=[0, 0, 1, 0.95])
@@ -241,7 +241,7 @@ def plot_slices_midspan_pylon():
     cmap_vel.set_bad(color="#1e293b")
 
     for row_idx, (vkey, label, pylon_y) in enumerate(VARIANTS):
-        snap = read_snapshot_3d_bin(AK_ROOT / f"output/3d_gt_wing_{vkey}/snapshot_3d.bin")
+        snap = read_snapshot_3d_bin(REPO_ROOT / f"output/3d_gt_wing_{vkey}/snapshot_3d.bin")
         nx, ny, nz = snap["nx"], snap["ny"], snap["nz"]
         dx, dy, dz = LX / nx, LY / ny, LZ / nz
 
@@ -315,8 +315,8 @@ def integrate_3d_streamlines(snap, seeds_cad, n_steps=160, dt=0.008):
 
 
 def plot_split_hero(vkey: str, label: str, out_name: str):
-    snap = read_snapshot_3d_bin(AK_ROOT / f"output/3d_gt_wing_{vkey}/snapshot_3d.bin")
-    surf = json.loads((AK_ROOT / f"output/3d_gt_wing_{vkey}/surface_cp.json").read_text())
+    snap = read_snapshot_3d_bin(REPO_ROOT / f"output/3d_gt_wing_{vkey}/snapshot_3d.bin")
+    surf = json.loads((REPO_ROOT / f"output/3d_gt_wing_{vkey}/surface_cp.json").read_text())
     pts, disp, conn, vm_mpa = read_vtu_data(CR_ROOT / f"output/gt_wing_{vkey}/result.vtu")
 
     # CFD surface samples mirrored to Y <= 0
@@ -410,8 +410,8 @@ def plot_pylon_closeup():
 
 def make_v4_turntable_gif():
     vkey = "v4_high_load_gurney"
-    snap = read_snapshot_3d_bin(AK_ROOT / f"output/3d_gt_wing_{vkey}/snapshot_3d.bin")
-    surf = json.loads((AK_ROOT / f"output/3d_gt_wing_{vkey}/surface_cp.json").read_text())
+    snap = read_snapshot_3d_bin(REPO_ROOT / f"output/3d_gt_wing_{vkey}/snapshot_3d.bin")
+    surf = json.loads((REPO_ROOT / f"output/3d_gt_wing_{vkey}/surface_cp.json").read_text())
     samples = surf["samples"]
     # Subsample surface for fast crisp 36-frame rendering
     step_s = max(1, len(samples) // 3500)
@@ -462,7 +462,7 @@ def make_v4_turntable_gif():
 def main():
     OUT_IMG.mkdir(parents=True, exist_ok=True)
     rows, coarse_v1 = collect_metrics()
-    (AK_ROOT / "output/gt_wing_fsi_master_metrics.json").write_text(
+    (REPO_ROOT / "output/gt_wing_fsi_master_metrics.json").write_text(
         json.dumps({"variants": rows, "v1_coarse": coarse_v1}, indent=2) + "\n"
     )
     plot_master_comparison(rows, coarse_v1)

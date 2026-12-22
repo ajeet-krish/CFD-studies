@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================
-# AK-Vortex: Run All Simulation Cases
+# VortexCFD: Run All Simulation Cases
 # ==============================================================
 # Orchestrates all Reynolds number sweeps for every case.
 # Runs cavity and step simulations sequentially.
@@ -16,12 +16,12 @@ PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 cd "$PROJECT_DIR"
 
 # Build once
-echo "Building AK-Vortex..."
+echo "Building VortexCFD..."
 cmake -B build && cmake --build build
 
 echo ""
 echo "================================================"
-echo " AK-Vortex: Full Simulation Suite"
+echo " VortexCFD: Full Simulation Suite"
 echo "================================================"
 echo ""
 

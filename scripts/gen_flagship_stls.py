@@ -6,7 +6,7 @@ import struct
 import numpy as np
 
 
-def write_binary_stl(path: str, triangles: np.ndarray, header_text: str = "AK-Vortex 3D Flagship CAD"):
+def write_binary_stl(path: str, triangles: np.ndarray, header_text: str = "VortexCFD 3D Flagship CAD"):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     header = header_text.encode("ascii", errors="ignore")[:80].ljust(80, b"\0")
     n_tris = len(triangles)

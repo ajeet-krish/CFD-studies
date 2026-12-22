@@ -16,7 +16,7 @@ export const GridFinPage: React.FC = () => {
     <MonographChapter
       chapterLabel="Chapter 09 | High-Mach Supersonic Compressible FVM"
       title="3D Supersonic Titanium Grid Fin (Ma = 2.5)"
-      lead="What happens when CrucibleFEA's titanium waffle grid fin hits Mach 2.5 supersonic flow? Using AK-Vortex's dedicated 3D Finite-Volume Euler solver (HLLC + MUSCL + SSP-RK2) on a 160x80x80 grid (1:1 physical meter scale), this study resolves bow-shock compression, cell-to-cell oblique shocks, and supersonic expansion jets."
+      lead="What happens when CrucibleFEA's titanium waffle grid fin hits Mach 2.5 supersonic flow? Using VortexCFD's dedicated 3D Finite-Volume Euler solver (HLLC + MUSCL + SSP-RK2) on a 160x80x80 grid (1:1 physical meter scale), this study resolves bow-shock compression, cell-to-cell oblique shocks, and supersonic expansion jets."
     >
       <ReportSection number="5.1" title="Supersonic Lattice Shock Physics">
         <MarginNote label="FSI Target">
@@ -24,7 +24,7 @@ export const GridFinPage: React.FC = () => {
         </MarginNote>
         <p>
           Reusable launch vehicle boosters deploy titanium lattice grid fins to steer through supersonic and hypersonic
-          reentry. Because standard LBM is restricted to low Mach numbers (<MathFormula tex="Ma < 0.3" />), AK-Vortex
+          reentry. Because standard LBM is restricted to low Mach numbers (<MathFormula tex="Ma < 0.3" />), VortexCFD
           routes high-Mach cases to <code>vortex-compressible</code>, solving the 3D conservative Euler equations with
           Toro's HLLC Riemann solver and second-order MUSCL minmod TVD reconstruction:
         </p>

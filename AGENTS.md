@@ -1,6 +1,6 @@
-# AK-Vortex studies workspace
+# CFD-studies workspace
 
-This repository holds the AK-Vortex case studies, CAD geometry, simulation datasets and the React + Vite report website published at https://ajeet-krish.github.io/AK-Vortex/. The solver and CLI live in the separate product repository [ajeet-krish/vortex-cfd](https://github.com/ajeet-krish/vortex-cfd).
+This repository holds the VortexCFD case studies, CAD geometry, simulation datasets and the React + Vite report website published at https://ajeet-krish.github.io/CFD-studies/. The solver and CLI live in the separate product repository [ajeet-krish/vortex-cfd](https://github.com/ajeet-krish/vortex-cfd).
 
 ## Commands
 

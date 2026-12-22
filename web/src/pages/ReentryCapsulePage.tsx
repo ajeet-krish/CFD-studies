@@ -16,7 +16,7 @@ export const ReentryCapsulePage: React.FC = () => {
     <MonographChapter
       chapterLabel="Chapter 01 | Space & Launch Vehicles (Compressible FVM + FSI)"
       title="Supersonic Blunt Re-entry Capsule with RCS Pods (Ma = 3.0)"
-      lead="How does a blunt spherical-segment heatshield capsule with protruding RCS thruster pods behave at Mach 3.0 across ballistic (AoA = 0 deg) and lifting (AoA = 15 deg) re-entry trim? Solved with AK-Vortex's 3D HLLC + MUSCL + SSP-RK2 compressible Euler solver and exported directly to CrucibleFEA for one-way aero-structural FSI."
+      lead="How does a blunt spherical-segment heatshield capsule with protruding RCS thruster pods behave at Mach 3.0 across ballistic (AoA = 0 deg) and lifting (AoA = 15 deg) re-entry trim? Solved with VortexCFD's 3D HLLC + MUSCL + SSP-RK2 compressible Euler solver and exported directly to CrucibleFEA for one-way aero-structural FSI."
     >
       <ReportSection number="1.1" title="Detached Bow Shock & Lifting Re-entry Physics">
         <MarginNote label="CrucibleFEA FSI">

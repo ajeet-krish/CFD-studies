@@ -10,11 +10,11 @@ import {
 export const BenchmarksCompressiblePage: React.FC = () => {
   return (
     <MonographChapter
-      chapterLabel="Chapter 12 | Tier 3 Verification & Scorecard"
+      chapterLabel="Chapter 14 | Tier 3 Verification & Scorecard"
       title="3D Compressible Benchmarks & Master Scorecard"
       lead="To validate shock-capturing accuracy in vortex-compressible before simulating the Mach 2.5 Titanium Grid Fin, we test the HLLC + MUSCL + SSP-RK2 solver against the exact 1D Sod shock tube Riemann solution and a 3D Mach 2.0 sphere bow shock."
     >
-      <ReportSection number="8.1" title="Sod Shock Tube vs. Exact Riemann Solution (t = 0.20)">
+      <ReportSection number="14.1" title="Sod Shock Tube vs. Exact Riemann Solution (t = 0.20)">
         <MarginNote label="Exact Match">
           Shock front, contact discontinuity, and rarefaction fan match Toro's exact Riemann solver cleanly.
         </MarginNote>
@@ -29,11 +29,11 @@ export const BenchmarksCompressiblePage: React.FC = () => {
       <StaticFigure
         src="./assets/images/benchmarks/3d_sod_shock_tube.png"
         alt="Sod Shock Tube vs Exact Riemann"
-        figureNumber="Figure 8.1"
-        caption="Sod Shock Tube at t = 0.20 (128 cells): AK-Vortex HLLC/MUSCL density, pressure, and velocity overlaid on the exact analytical Riemann solution."
+        figureNumber="Figure 14.1"
+        caption="Sod Shock Tube at t = 0.20 (128 cells): VortexCFD HLLC/MUSCL density, pressure, and velocity overlaid on the exact analytical Riemann solution."
       />
 
-      <ReportSection number="8.2" title="3D Supersonic Sphere Bow Shock (Ma = 2.0)">
+      <ReportSection number="14.2" title="3D Supersonic Sphere Bow Shock (Ma = 2.0)">
         <p>
           In Mach 2.0 freestream flow on an 80x40x40 grid (180 SSP-RK2 steps, 712 ms), a detached hyperbolic bow shock
           forms upstream of the sphere with clean stagnation compression and wave drag <code>Cd = 1.1457</code>.
@@ -43,11 +43,11 @@ export const BenchmarksCompressiblePage: React.FC = () => {
       <StaticFigure
         src="./assets/images/benchmarks/3d_sphere_bow_shock.png"
         alt="3D Supersonic Sphere Bow Shock Ma=2.0"
-        figureNumber="Figure 8.2"
+        figureNumber="Figure 14.2"
         caption="3D Supersonic Sphere (Ma=2.0, 80x40x40): mid-plane Mach number (inferno) and detached bow-shock static pressure ratio p/p_inf (RdBu_r)."
       />
 
-      <ReportSection number="8.3" title="Master V&V Accuracy Scorecard">
+      <ReportSection number="14.3" title="Master V&V Accuracy Scorecard">
         <p>
           The master scorecard summarizes verified accuracy across Tier 1 (2D LBM) and Tier 2 (3D Metal GPU LBM)
           benchmarks alongside the Tier 3 compressible verification suite.
@@ -57,12 +57,12 @@ export const BenchmarksCompressiblePage: React.FC = () => {
       <StaticFigure
         src="./assets/images/vv_master_scorecard.png"
         alt="Master V&V Accuracy Scorecard"
-        figureNumber="Figure 8.3"
-        caption="AK-Vortex 3.0 Master V&V Accuracy Scorecard across 2D and 3D benchmarks."
+        figureNumber="Figure 14.3"
+        caption="VortexCFD Master V&V Accuracy Scorecard across 2D and 3D benchmarks."
       />
 
       <BooktabsTable
-        tableNumber="Table 8.1"
+        tableNumber="Table 14.1"
         caption="Tier 3 compressible FVM verification summary (HLLC/MUSCL; analytic / sphere r=0.14 m, cases/bench_3d_sphere_m20.json)."
         columns={[
           { key: 'test', header: 'Benchmark / Test' },

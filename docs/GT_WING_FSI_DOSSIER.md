@@ -1,14 +1,14 @@
 # Motorsport Swan-Neck GT Rear Wing: One-Way FSI Trade Study
 
-**Solvers:** AK-Vortex 3.0 (`wgpu` Metal 3D D3Q19 LBM-LES) + Crucible-FEA (3D Quadratic Tet10 Linear Static)  
-**Load Case:** 200 km/h (`U_inf = 55.6 m/s`, sea-level air `rho = 1.225 kg/m^3`, `q_inf = 1893.53 Pa`)  
-**Domain:** Half-span (`Y >= 0`, `b/2 = 0.70 m`) with `Y = 0` symmetry; full-wing loads doubled (`2x`).
+- **Solvers:** VortexCFD (`wgpu` Metal 3D D3Q19 LBM-LES) + Crucible-FEA (3D Quadratic Tet10 Linear Static)
+- **Load Case:** 200 km/h (`U_inf = 55.6 m/s`, sea-level air `rho = 1.225 kg/m^3`, `q_inf = 1893.53 Pa`)
+- **Domain:** Half-span (`Y >= 0`, `b/2 = 0.70 m`) with `Y = 0` symmetry; full-wing loads doubled (`2x`).
 
 ---
 
 ## 1. Executive Summary & Design Takeaways
 
-This study couples **AK-Vortex 3.0** (GPU-accelerated 3D D3Q19 Lattice Boltzmann LES) with **Crucible-FEA** (2nd-order Tet10 structural FEA) via a conservative surface-pressure mapper to evaluate four controlled GT swan-neck rear wing variants (`V1`--`V4`):
+This study couples **VortexCFD** (GPU-accelerated 3D D3Q19 Lattice Boltzmann LES) with **Crucible-FEA** (2nd-order Tet10 structural FEA) via a conservative surface-pressure mapper to evaluate four controlled GT swan-neck rear wing variants (`V1` to `V4`):
 
 1. **Top-mounted swan-neck keeps the suction surface clean:** Midspan (`Y = 0`) and pylon-station (`Y = +/-pylon_spacing/2`) velocity slices confirm uninterrupted lower-surface flow acceleration without lower-mount wake blockage.
 2. **Wide-stance pylons (`V3`, `980 mm` vs. `680 mm`) cut wingtip deflection by 36% and pylon stress by 17%:** Moving the pylons outboard reduces the wingtip cantilever (`0.60 mm -> 0.38 mm`) and lowers nominal 6061-T6 swan-neck arch stress (`5.86 MPa -> 4.88 MPa`, raising Safety Factor from `47.1` to `56.5`) while achieving the highest aerodynamic efficiency (`L/D = 3.20`).
@@ -52,7 +52,7 @@ This study couples **AK-Vortex 3.0** (GPU-accelerated 3D D3Q19 Lattice Boltzmann
 - **CFD Wall Defeaturing:** Using SolidCraft (`solidcraft-cli`), the 4x M8 foot bolt holes, 2x clevis through-holes, and narrow U-channel slot cuts were suppressed and all 9 bodies were boolean-unioned into a single watertight solid (`<variant>_cfd_wall_clean.step`, 1 closed `MANIFOLD_SOLID_BREP`, 0 open shells).
 - **Half-Span Symmetry:** Gmsh (`4.15.2`) scales each STEP from mm to m (`0.001`) and slices on `Y >= 0`.
 
-### 3.2 External CFD (`AK-Vortex` 3D D3Q19 LBM-LES)
+### 3.2 External CFD (`VortexCFD` 3D D3Q19 LBM-LES)
 - **Grid & Hardware:** Compact half-span wind tunnel (`2.2 m x 1.1 m x 0.9 m`) discretized at `352 x 176 x 144` (`8,921,088` voxels, `dx = 6.25 mm` isotropic) on Apple M5 Metal GPU (`~87--107 s` per 2000-step run).
 - **Turbulence & Scaling:** D3Q19 regularized LBM with Smagorinsky LES (`Cs = 0.14`) at `Re_c = 50,000` (`u_inflow = 0.06` lattice units). Dimensional 200 km/h track pressures are recovered via `p(x) = Cp(x) * q_inf` (`q_inf = 1893.53 Pa`).
 - **Boundary Conditions:** Uniform `+X` velocity inlet, zero-gauge pressure outlet, free-slip `Y = 0` symmetry, free-slip `Z = 0` bottom plane (isolates clean wing/pylon aerodynamics without a flat-plate ground boundary layer), and Bouzidi sub-grid no-slip walls.

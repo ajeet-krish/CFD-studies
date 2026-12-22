@@ -28,7 +28,7 @@ export const UavWingPage: React.FC = () => {
           that tip vortex and recovers spanwise lift near the outboard section.
         </p>
         <p>
-          AK-Vortex ingests the watertight triangulated CAD surface directly via +X ray-cast parity voxelization onto a{' '}
+          VortexCFD ingests the watertight triangulated CAD surface directly via +X ray-cast parity voxelization onto a{' '}
           <code>160 x 64 x 72</code> Cartesian lattice (1,474 solid cells, 1,948 boundary faces) and advances 1,200
           timesteps on Apple Silicon Metal GPU in 5.15 seconds.
         </p>

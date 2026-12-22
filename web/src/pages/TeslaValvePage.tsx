@@ -16,7 +16,7 @@ export const TeslaValvePage: React.FC = () => {
     <MonographChapter
       chapterLabel="Chapter 04 | Mechanical & Fluidic Systems (Metal GPU LBM)"
       title="3D Multi-Stage Tesla Valve Fluidic Diode"
-      lead="Patented by Nikola Tesla in 1920, the valvular conduit achieves directional flow rectification with zero moving parts. Using AK-Vortex's Metal GPU D3Q19 LBM solver on a 224x88x64 internal duct grid (1.26M cells), we simulate a 4-stage OpenCASCADE alternating teardrop Tesla valve in forward and reverse flow to quantify internal pressure loss and fluidic diodicity."
+      lead="Patented by Nikola Tesla in 1920, the valvular conduit achieves directional flow rectification with zero moving parts. Using VortexCFD's Metal GPU D3Q19 LBM solver on a 224x88x64 internal duct grid (1.26M cells), we simulate a 4-stage OpenCASCADE alternating teardrop Tesla valve in forward and reverse flow to quantify internal pressure loss and fluidic diodicity."
     >
       <ReportSection number="4.1" title="No-Moving-Parts Fluidic Rectification">
         <MarginNote label="Exact Mesh Parity">

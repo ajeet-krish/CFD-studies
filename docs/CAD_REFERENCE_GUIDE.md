@@ -1,6 +1,6 @@
-# AK-Vortex 3.0: 3D CAD Reference Resource Guide
+# CFD-studies: VortexCFD CAD Reference Resource Guide
 
-This guide documents the **Crucible-Style OpenCASCADE / Gmsh CAD Pipeline** (`cad/*.geo -> cad/*.step -> cad/*.stl`) and curates open-source 3D CAD repositories, engineering drawings, and parametric reference dimensions for all 11 3D case studies in AK-Vortex 3.0.
+This guide documents the **Crucible-Style OpenCASCADE / Gmsh CAD Pipeline** (`cad/*.geo -> cad/*.step -> cad/*.stl`) and curates open-source 3D CAD repositories, engineering drawings, and parametric reference dimensions for all 11 3D case studies in VortexCFD.
 
 **Purpose:** Before executing Phase B (rebuilding the 6 non-Gmsh case studies into clean OpenCASCADE B-Rep `.geo` models and re-running CFD), review the reference sources and target dimensions below. You can either approve parametric `.geo` generation from these specifications or supply an external `.step` file from any of the repositories listed below.
 
@@ -24,7 +24,7 @@ This guide documents the **Crucible-Style OpenCASCADE / Gmsh CAD Pipeline** (`ca
 
 ## 2. Crucible-Style OpenCASCADE / Gmsh CAD Pipeline
 
-Every 3D hardware study in AK-Vortex 3.0 must originate from a parametric `.geo` file using Gmsh's OpenCASCADE kernel (`cad/build_meshes.sh`):
+Every 3D hardware study in VortexCFD must originate from a parametric `.geo` file using Gmsh's OpenCASCADE kernel (`cad/build_meshes.sh`):
 
 ```bash
 gmsh cad/<part>.geo -0 -o cad/<part>.step

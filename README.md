@@ -1,8 +1,8 @@
-# AK-Vortex studies and report
+# CFD-studies: VortexCFD case studies and validation
 
-Case studies, CAD geometry, simulation data and the publication report website for the AK-Vortex CFD programme: https://ajeet-krish.github.io/AK-Vortex/
+Case studies, CAD geometry, simulation data and the interactive report website for VortexCFD: https://ajeet-krish.github.io/CFD-studies/
 
-The solver and command line tool are maintained separately as an open-source product: [ajeet-krish/vortex-cfd](https://github.com/ajeet-krish/vortex-cfd). This repository pins the solver snapshot used for the published studies in [`solver_version.json`](solver_version.json) (currently `vortex-cfd v0.1.0`, source commit `294913d`).
+The solver and command line tool are maintained separately as a lean open-source product: [ajeet-krish/vortex-cfd](https://github.com/ajeet-krish/vortex-cfd). This repository pins the solver snapshot used for the published studies in [`solver_version.json`](solver_version.json) (currently `vortex-cfd v0.1.0`, source commit `294913d`).
 
 ## What is here
 
@@ -15,6 +15,14 @@ scripts/      Post-processing, plotting and site build scripts (build_site.sh, c
 archive/      Historical v2/C++ technical report, legacy AGENTS, old roadmap and architecture notes
 solver_version.json  Pinned product release for published studies
 ```
+
+## Website structure
+
+- `/` is the product landing page with a proof strip, featured studies and validation preview.
+- `/solver` is the full VortexCFD breakdown: workflow, engines, numerics, safeguards, verification, repository map and scope limits.
+- `/case-studies` groups all 11 hardware studies by engineering domain.
+- `/validation` collects the master scorecard, three benchmark tracks and the consolidated benchmark record.
+- Chapter routes 01 to 11 hold the hardware studies; chapters 12 to 14 hold the verification chapters.
 
 ## Build the site
 

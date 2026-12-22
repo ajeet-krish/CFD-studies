@@ -16,7 +16,7 @@ export const VenturiDiffuserPage: React.FC = () => {
     <MonographChapter
       chapterLabel="Chapter 03 | Automotive & Motorsport (Metal GPU LBM)"
       title="Formula Underbody Venturi Tunnel & Straked Rear Diffuser"
-      lead="Ground-effect Venturi tunnels generate the majority of modern Formula racecar downforce at a fraction of the drag of exposed wings. Using AK-Vortex's Metal GPU D3Q19 LBM solver on a 224x88x88 grid (1.73M cells), this A/B study isolates the aerodynamic impact of adding a 15 deg straked rear diffuser to a flat underbody floor."
+      lead="Ground-effect Venturi tunnels generate the majority of modern Formula racecar downforce at a fraction of the drag of exposed wings. Using VortexCFD's Metal GPU D3Q19 LBM solver on a 224x88x88 grid (1.73M cells), this A/B study isolates the aerodynamic impact of adding a 15 deg straked rear diffuser to a flat underbody floor."
     >
       <ReportSection number="3.1" title="Ground-Effect Venturi Suction & Diffuser Expansion">
         <MarginNote label="Downforce Gain">

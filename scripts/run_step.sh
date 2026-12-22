@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================
-# AK-Vortex: Backward-Facing Step -- Reynolds Number Sweep
+# VortexCFD: Backward-Facing Step -- Reynolds Number Sweep
 # ==============================================================
 # Runs step simulations at Re_H = 100, 200, 400
 # Validates Xr/H reattachment length against Armaly et al. 1983

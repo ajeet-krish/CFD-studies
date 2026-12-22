@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Conservative one-way FSI surface pressure mapper:
-  AK-Vortex 3D LBM `surface_cp.json` -> Crucible-FEA Tet10 wetted T6 faces.
+  VortexCFD 3D LBM `surface_cp.json` -> Crucible-FEA Tet10 wetted T6 faces.
 
 Verifies the mandatory < 2% load conservation gate on both downforce (-Fz)
 and drag (+Fx) before writing the FEA load CSV.
